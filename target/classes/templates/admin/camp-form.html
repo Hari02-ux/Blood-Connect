@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Camp Form')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <a href="/admin/camps" class="btn btn-glass btn-sm mb-4"><i class="bi bi-arrow-left me-2"></i>Back to Camps</a>
+
+            <div class="glass-card p-5 animate-in">
+                <div class="text-center mb-4">
+                    <i class="bi bi-calendar-plus text-danger" style="font-size:2.5rem;"></i>
+                    <h3 class="fw-bold mt-3" th:text="${camp.id != null ? 'Edit Camp' : 'Add New Camp'}">Add New Camp</h3>
+                </div>
+
+                <form th:action="${camp.id != null ? '/admin/camps/edit/' + camp.id : '/admin/camps/add'}"
+                      th:object="${camp}" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label class="form-label">Camp Name *</label>
+                            <input type="text" th:field="*{campName}" class="form-control" placeholder="Enter camp name" required>
+                            <small class="text-danger" th:if="${#fields.hasErrors('campName')}" th:errors="*{campName}"></small>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Date *</label>
+                            <input type="date" th:field="*{campDate}" class="form-control" required>
+                            <small class="text-danger" th:if="${#fields.hasErrors('campDate')}" th:errors="*{campDate}"></small>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Location *</label>
+                            <input type="text" th:field="*{location}" class="form-control" placeholder="Full address of the camp" required>
+                            <small class="text-danger" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Contact Person *</label>
+                            <input type="text" th:field="*{contactPerson}" class="form-control" placeholder="Dr. / Mr. / Ms." required>
+                            <small class="text-danger" th:if="${#fields.hasErrors('contactPerson')}" th:errors="*{contactPerson}"></small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Contact Phone</label>
+                            <input type="text" th:field="*{contactPhone}" class="form-control" placeholder="Phone number">
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Required Blood Groups</label>
+                            <input type="text" th:field="*{requiredBloodGroups}" class="form-control" placeholder="e.g. A+, B+, O-  or  All Groups">
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Description</label>
+                            <textarea th:field="*{description}" class="form-control" rows="3" placeholder="Additional details about the camp"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-gradient flex-fill">
+                            <i class="bi bi-check-lg me-2"></i>
+                            <span th:text="${camp.id != null ? 'Update Camp' : 'Create Camp'}">Create Camp</span>
+                        </button>
+                        <a href="/admin/camps" class="btn btn-glass">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

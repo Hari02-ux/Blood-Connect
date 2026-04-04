@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Login')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="glass-card p-5 animate-in">
+                <div class="text-center mb-4">
+                    <i class="bi bi-droplet-fill text-danger pulse" style="font-size:3rem;"></i>
+                    <h3 class="fw-bold mt-3">Welcome Back</h3>
+                    <p style="color:var(--text-muted)">Sign in to your account</p>
+                </div>
+
+                <!-- Success Message -->
+                <div th:if="${param.logout}" class="alert alert-custom-success">
+                    <i class="bi bi-check-circle me-2"></i>You have been logged out successfully.
+                </div>
+                <div th:if="${successMessage}" class="alert alert-custom-success">
+                    <i class="bi bi-check-circle me-2"></i><span th:text="${successMessage}"></span>
+                </div>
+
+                <!-- Error Message -->
+                <div th:if="${param.error}" class="alert alert-custom-danger">
+                    <i class="bi bi-exclamation-circle me-2"></i>Invalid username or password.
+                </div>
+
+                <form th:action="@{/login}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text" style="background:var(--dark-card);border-color:var(--glass-border);color:var(--text-muted)">
+                                <i class="bi bi-person"></i>
+                            </span>
+                            <input type="text" name="username" class="form-control" placeholder="Enter username" required autofocus>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text" style="background:var(--dark-card);border-color:var(--glass-border);color:var(--text-muted)">
+                                <i class="bi bi-lock"></i>
+                            </span>
+                            <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gradient w-100 py-2 mb-3">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                    </button>
+                </form>
+                <p class="text-center mb-0" style="color:var(--text-muted)">
+                    Don't have an account? <a href="/register" class="text-danger fw-semibold text-decoration-none">Register here</a>
+                </p>
+
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
